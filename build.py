@@ -40,7 +40,7 @@ SUBJECTS = [
         "th": "วิศวกรรมซอฟต์แวร์",
         "icon": "🧩",
         "accent": "#5f7a32",
-        "order": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14"],
+        "order": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "Final-Recap"],
     },
     {
         "slug": "architecture",
@@ -52,6 +52,8 @@ SUBJECTS = [
         "accent": "#b0552c",
         "order": ["Chapter00", "Chapter01", "Chapter02", "Chapter03", "Chapter04", "Chapter05",
                   "Chapter06", "Chapter07", "Chapter08", "Lecture1", "Lecture2", "Lecture3", "Lecture4", "Lecture10"],
+        # folders not published yet (summaries exist locally; publish only when the user says so)
+        "skip": ["Lecture5", "Lecture6", "Lecture7"],
     },
     {
         "slug": "systemlab",
@@ -297,7 +299,7 @@ def quiz_bank_meta(doc: str):
 
 
 def find_lessons(subj):
-    folders = [p for p in subj["dir"].iterdir() if p.is_dir()]
+    folders = [p for p in subj["dir"].iterdir() if p.is_dir() and p.name not in subj.get("skip", ())]
     if subj["order"]:
         rank = {n: i for i, n in enumerate(subj["order"])}
         folders.sort(key=lambda p: (rank.get(p.name, 999), p.name))
